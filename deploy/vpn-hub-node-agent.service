@@ -1,0 +1,22 @@
+[Unit]
+Description=VPN Hub Node Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=root
+Group=root
+EnvironmentFile=/etc/vpn-hub/node-agent.env
+ExecStart=/usr/local/bin/vpn-hub-node-agent --interval 15s
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

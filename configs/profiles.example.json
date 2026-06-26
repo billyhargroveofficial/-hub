@@ -1,0 +1,27 @@
+{
+  "profiles": [
+    {
+      "id": "desktop-singbox-hy2",
+      "platforms": ["darwin", "windows", "linux"],
+      "core": "sing-box",
+      "mode": "tun",
+      "bootstrap_behavior": "write only when config is missing",
+      "notes": [
+        "Keep real credentials outside git.",
+        "Existing configs are observed, not rewritten.",
+        "New installs should include local clash_api only if we want precise sing-box counters."
+      ]
+    },
+    {
+      "id": "mobile-raw-relay",
+      "platforms": ["android", "ios"],
+      "core": "external-client",
+      "mode": "subscription-link",
+      "bootstrap_behavior": "serve profile links only; no background agent on stock mobile",
+      "notes": [
+        "Current recommended phone path is documented in the VPN server notes.",
+        "Mobile telemetry is limited unless the client app supports callbacks or the server reads per-user stats."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=VPN Hub Desktop Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+EnvironmentFile=-/etc/vpn-hub/agent.env
+ExecStart=/usr/local/bin/vpn-hub-agent --interval 30s
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
